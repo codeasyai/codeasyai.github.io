@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codeasyai.github.io/sitemap.xml
