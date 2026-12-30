@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from './Hero.astro';
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+import BlogCard from './BlogCard.astro';
+import { posts } from '../blog';
+import { copy, homePath, project, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = copy[locale];
+const entries = await posts(locale);
+---
+<SiteLayout locale={locale} path={homePath(locale)} alternatePath={d.other_url} description={d.sub}>
+  <Hero locale={locale} />
+  <Section id="about" title={d.about_title}>
+    <div class="about-grid"><p class="lead">{d.about}</p><div class="topics">{d.topics.map(t => <span>{t}</span>)}</div></div>
+  </Section>
+  <Section id="projects" title={d.project_title}><ProjectCard locale={locale} /></Section>
+  <Section id="blog" title={d.blog_title} subtitle={d.blog_sub}>
+    <div class="grid gap-4">{entries.map(entry => <BlogCard entry={entry} />)}</div>
+  </Section>
+  <Section id="work" title={d.work_title} subtitle={d.work_desc}>
+    <div class="work-card"><span class="work-icon" aria-hidden="true">↓</span><div><h3>{d.work_name}</h3><p>{d.work_text}</p></div><a class="button secondary" href={project + '/releases'}>{d.work_link} ↗</a></div>
+  </Section>
+  <Section id="wechat" title={d.wechat_title}>
+    <div class="wechat-card"><div class="wechat-icon" aria-hidden="true"><span></span><span></span></div><div><h3>{d.wechat_title}</h3><p>{d.wechat_desc}</p><p class="muted">{d.wechat_status}</p></div></div>
+  </Section>
+</SiteLayout>

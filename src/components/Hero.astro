@@ -1,0 +1,20 @@
+---
+import { copy, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const d = copy[Astro.props.locale];
+---
+<section class="hero"><div class="shell hero-inner">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="signal"></span>{d.intro}</p>
+    <h1>{d.headlineLines[0]}<br />{d.headlineLines[1]}<span>.</span></h1>
+    <p class="hero-sub">{d.sub}</p>
+    <div class="actions"><a class="button primary" href="#projects">{d.primary} <span>↗</span></a><a class="button secondary" href="#blog">{d.secondary} <span>→</span></a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+    <div class="orbit-line line-a"></div><div class="orbit-line line-b"></div>
+    <div class="orbit-node node-a"></div><div class="orbit-node node-b"></div><div class="orbit-node node-c"></div>
+    <div class="core"><span>C<span>.</span></span></div>
+    <div class="art-corner corner-top"></div><div class="art-corner corner-bottom"></div>
+  </div>
+</div></section>

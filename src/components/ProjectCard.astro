@@ -1,0 +1,20 @@
+---
+import { copy, project, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const d = copy[Astro.props.locale];
+const icons = ['◷', '↗', '>_', '≡'];
+---
+<article class="project-card">
+  <div class="project-copy">
+    <div class="project-icon"><span>✓</span></div>
+    <div class="project-meta">CHROME EXTENSION <span>·</span> MIT</div>
+    <h3>Day by Day</h3><p>{d.project_desc}</p>
+    <div class="actions"><a class="button primary" href={project}>{d.repo} ↗</a><a class="button secondary" href={project + '/releases'}>{d.release} ↗</a></div>
+  </div>
+  <div class="project-visual"><div class="window">
+    <div class="window-head"><div class="dots"><i></i><i></i><i></i></div><span>day by day</span></div>
+    <div class="window-body"><div class="window-title">Day by Day <span>✓</span></div>
+      <div class="feature-list">{d.features.map((feature, i) => <div><span class="feature-icon">{icons[i]}</span><span>{feature}</span><span class="feature-check">→</span></div>)}</div>
+    </div>
+  </div><span class="preview-caption">{d.preview}</span></div>
+</article>
