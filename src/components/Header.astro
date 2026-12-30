@@ -1,0 +1,17 @@
+---
+import { copy, sections, homePath, profile, type Locale } from '../i18n';
+interface Props { locale: Locale; alternatePath: string }
+const { locale, alternatePath } = Astro.props;
+const d = copy[locale];
+const home = homePath(locale);
+---
+<header class="header">
+  <div class="shell nav">
+    <a class="brand" href={home} aria-label="Codeasy AI"><span class="brand-mark">C<span>.</span></span><span>Codeasy<span class="brand-ai"> AI</span></span></a>
+    <nav aria-label="Navigation">{sections.map((id, i) => <a href={home + '#' + id}>{d.nav[i]}</a>)}</nav>
+    <div class="nav-actions">
+      <a class="language" href={alternatePath} hreflang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label="Switch language">{d.other}</a>
+      <a class="github-nav" href={profile} aria-label="GitHub">GitHub <span>↗</span></a>
+    </div>
+  </div>
+</header>

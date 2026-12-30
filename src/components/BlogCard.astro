@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { copy, postPath } from '../i18n';
+interface Props { entry: CollectionEntry<'blog'> }
+const { data } = Astro.props.entry;
+const d = copy[data.locale];
+const href = postPath(data.locale, data.slug);
+---
+<article class="blog-card">
+  <div class="article-symbol" aria-hidden="true"><span>&lt;/&gt;</span></div>
+  <div class="blog-copy">
+    <div class="project-meta">{d.article_kicker}{data.category && <> <span>·</span> {data.category}</>}</div>
+    <h3><a href={href}>{data.title}</a></h3>
+    <p>{data.description}</p><a class="text-link" href={href}>{d.read} <span>→</span></a>
+  </div>
+</article>
