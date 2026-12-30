@@ -11,7 +11,7 @@ projectUrl: https://github.com/codeasyai/day-by-day
 
 > **先试试看**
 >
-> [下载 Day by Day 最新版本 →](https://github.com/codeasyai/day-by-day/releases/latest)
+> [下载 Day by Day 最新版本 →](https://github.com/codeasyai/day-by-day/releases)
 >
 > 我准备了开箱即用的 Demo。安装后可以先体验，再把它改成适合自己的日常工作台。
 
@@ -137,7 +137,7 @@ Day by Day 使用浏览器的本地存储保存数据，不要求登录，也不
 
 > **直接去 GitHub Release 页面下载最新版本即可。**
 >
-> [打开 Day by Day Release 页面 →](https://github.com/codeasyai/day-by-day/releases/latest)
+> [打开 Day by Day Release 页面 →](https://github.com/codeasyai/day-by-day/releases)
 
 安装之后，可以先体验 Demo，再按照自己的习惯修改内容。
 
