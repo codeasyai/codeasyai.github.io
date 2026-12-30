@@ -5,3 +5,44 @@
 @media(max-width:900px){.shell{width:calc(100% - 48px)}.nav{gap:12px;@apply flex-wrap;padding:13px 0;min-height:unset}.nav nav{order:3;flex-basis:100%;gap:18px;overflow-x:auto;padding-bottom:2px}.hero-inner{min-height:440px;padding:60px 0;grid-template-columns:1.15fr .85fr}.hero-sub{font-size:16px}.section{padding:48px 0}.about-grid{gap:24px}.header{position:relative}html{scroll-padding-top:20px}.section-head{align-items:flex-start}.project-copy{padding:24px}.project-visual{padding:18px}}
 @media(max-width:600px){.shell{width:calc(100% - 36px)}.nav nav{gap:17px}.nav nav a{font-size:13px}.hero-inner{grid-template-columns:1fr;padding:55px 0 21px;gap:12px}.hero-art{max-width:280px}.hero-sub{margin-top:18px}.hero h1{font-size:clamp(39px,10vw,56px)}.hero .actions{margin-top:23px}.section{padding:40px 0}.section-head{display:block;margin-bottom:19px}.section-head h2{font-size:25px}.section-head p{margin-top:5px}.about-grid,.project-card,.blog-card{grid-template-columns:1fr}.lead{font-size:16px}.project-visual{border-left:0;border-top:1px solid var(--border);padding:26px}.project-copy h3{font-size:30px}.article-symbol{min-height:105px;border-right:0;border-bottom:1px solid var(--border)}.blog-copy{padding:20px}.blog-copy h3{font-size:20px}.work-card,.wechat-card{align-items:flex-start;padding:18px;gap:13px;flex-wrap:wrap}.work-card>div,.wechat-card>div:not(.wechat-icon){flex:1;min-width:160px}.work-card .button{margin-left:67px}.foot{@apply flex-wrap;gap:12px}.foot p{order:3;flex-basis:100%}.article{padding:40px 0 55px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Article callouts */
+.article-content blockquote {
+  margin: 28px 0;
+  padding: 18px 22px 18px 24px;
+  border: 1px solid #2b4960;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, #14283a 0%, #101b2b 100%);
+  box-shadow: 0 12px 30px #02071155, inset 0 1px 0 #ffffff0b;
+  color: #e8f7ff;
+}
+.article-content blockquote p {
+  color: inherit;
+  margin: 0;
+  line-height: 1.8;
+}
+.article-content blockquote p + p {
+  margin-top: 9px;
+}
+.article-content blockquote strong {
+  color: #ffffff;
+  font-weight: 750;
+}
+.article-content blockquote a {
+  color: var(--accent);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: #73e1ef66;
+  text-underline-offset: 3px;
+}
+.article-content blockquote a:hover {
+  color: #b6f7ff;
+}
+@media (max-width: 600px) {
+  .article-content blockquote {
+    margin: 24px 0;
+    padding: 15px 16px 15px 18px;
+  }
+}
